@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Katalog & Pemesanan Toko</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            padding: 20px;
+            color: #333;
+        }
+
+        .wrapper {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        h1, h2 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+
+        /* === STYLING TABEL === */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 40px;
+            background: #fff;
+        }
+
+        table th, table td {
+            border: 1px solid #dee2e6;
+            padding: 12px;
+            text-align: left;
+        }
+
+        table th {
+            background-color: #34495e;
+            color: white;
+            text-transform: uppercase;
+            font-size: 14px;
+        }
+
+        table tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        .img-thumb {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+
+        .price-tag {
+            font-weight: bold;
+            color: #e67e22;
+        }
+
+        /* === STYLING FORM === */
+        form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            background: #fdfdfd;
+            padding: 20px;
+            border: 1px dashed #bdc3c7;
+            border-radius: 8px;
+        }
+
+        .full-width {
+            grid-column: span 2;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        button {
+            grid-column: span 2;
+            padding: 12px;
+            background-color: #27ae60;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: #219150;
+        }
+
+        @media (max-width: 600px) {
+            form { grid-template-columns: 1fr; }
+            .full-width { grid-column: span 1; }
+            button { grid-column: span 1; }
+            table { font-size: 12px; }
+            .img-thumb { width: 50px; height: 50px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="wrapper">
+    <h1>Katalog Produk & Form Order</h1>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Gambar</th>
+                <th>Nama Produk</th>
+                <th>Deskripsi</th>
+                <th>Harga</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><img src="507c11dd5cae613163d93dc9ceb82305.jpg" class="img-thumb" alt="Sneakers"></td>
+                <td>Sepatu Sneakers Chunky</td>
+                <td>Gaya modern dengan sol empuk untuk aktivitas harian.</td>
+                <td class="price-tag">Rp 285.000</td>
+            </tr>
+            <tr>
+                <td><img src="dedd3d8f3ec58659e569f95cbdcb027f.jpg" class="img-thumb" alt="Hoodie"></td>
+                <td>Hoodie Hitam Premium</td>
+                <td>Bahan cotton fleece lembut dan tidak panas saat dipakai.</td>
+                <td class="price-tag">Rp 150.000</td>
+            </tr>
+            <tr>
+                <td><img src="bf200054163e3d28a6f6b0f66e7c22b4.jpg" class="img-thumb" alt="Jam"></td>
+                <td>Jam Tangan Minimalis</td>
+                <td>Desain elegan dengan warna hitam pekat yang mewah.</td>
+                <td class="price-tag">Rp 320.000</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <hr style="margin-bottom: 30px; border: 0; border-top: 1px solid #eee;">
+
+    <h2>Isi Data Pemesanan</h2>
+    <form action="#">
+        <div>
+            <label>Nama Penerima</label>
+            <input type="text" placeholder="Nama Lengkap" required>
+        </div>
+        <div>
+            <label>No. HP (WhatsApp)</label>
+            <input type="tel" placeholder="08xxxxxx" required>
+        </div>
+        <div class="full-width">
+            <label>Pilih Produk</label>
+            <select required>
+                <option value="">-- Pilih Produk yang Dibeli --</option>
+                <option>Sepatu Sneakers Chunky - Rp 285.000</option>
+                <option>Hoodie Hitam Premium - Rp 150.000</option>
+                <option>Jam Tangan Minimalis - Rp 320.000</option>
+            </select>
+        </div>
+        <div class="full-width">
+            <label>Alamat Lengkap</label>
+            <textarea rows="3" placeholder="Nama jalan, nomor rumah, kec, kota..."></textarea>
+        </div>
+        <div>
+            <label>Metode Pembayaran</label>
+            <select>
+                <option>Transfer Bank</option>
+                <option>E-Wallet (OVO/Dana)</option>
+                <option>COD (Bayar di Tempat)</option>
+            </select>
+        </div>
+        <div>
+            <label>Jumlah (Qty)</label>
+            <input type="number" value="1" min="1">
+        </div>
+        <button type="submit">Konfirmasi Pesanan via WhatsApp</button>
+    </form>
+</div>
+
+</body>
+</html>
